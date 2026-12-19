@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UTEC | Intranet del Estudiante</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="site-header no-print">
+    <div class="container nav-wrap">
+      <a href="index.html" class="brand">
+        <span class="brand-mark"><svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M7 6v11a9 9 0 0 0 18 0V6" stroke="#07192f" stroke-width="3.6" stroke-linecap="round"/><circle cx="16" cy="11" r="2.8" fill="#ffffff"/><path d="M12 24h8" stroke="#07192f" stroke-width="2.4" stroke-linecap="round"/></svg></span>
+        <span class="brand-text">
+          <strong>UTEC</strong>
+          <span>Intranet del Estudiante</span>
+        </span>
+      </a>
+      <nav class="nav-links" aria-label="Navegación Intranet">
+        <a href="index.html">Portal Principal</a>
+        <a href="matricula.html">Nueva Matrícula</a>
+        <button type="button" id="btnPrintIntranet">Imprimir / PDF</button>
+        <button type="button" id="btnLogout" class="nav-cta">Cerrar Sesión</button>
+      </nav>
+    </div>
+  </header>
+
+  <section class="page-banner">
+    <div class="container" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;">
+      <div>
+        <span class="hero-badge" style="margin-bottom:8px;">Sesión activa · Período 2027-I</span>
+        <h1 id="intraWelcome">Panel del Estudiante</h1>
+        <p id="intraSubtitle">Resumen oficial de tu matrícula registrada en UTEC.</p>
+      </div>
+      <div class="badge badge-ok" id="intraCodeBadge" style="font-size:0.88rem;padding:8px 14px;">Constancia</div>
+    </div>
+  </section>
+
+  <main class="main-content">
+    <div class="container" id="intranetContainer">
+      <!-- KPIs -->
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <small>Carrera Matriculada</small>
+          <strong id="kpiCarrera">-</strong>
+        </div>
+        <div class="kpi-card" style="border-left-color:var(--c1-color);">
+          <small>Cursos Matriculados</small>
+          <strong id="kpiCursos">0</strong>
+        </div>
+        <div class="kpi-card" style="border-left-color:var(--c2-color);">
+          <small>Total de Créditos</small>
+          <strong id="kpiCreditos">0</strong>
+        </div>
+        <div class="kpi-card" style="border-left-color:var(--ok);">
+          <small>Inversión Total</small>
+          <strong id="kpiTotal">S/ 0.00</strong>
+        </div>
+      </div>
+
+      <details class="accordion-card" id="personalDropdown" open>
+        <summary>
+          <span>Datos Personales del Estudiante (Menú desplegable)</span>
+          <span class="accordion-chevron">Mostrar / Ocultar &#9662;</span>
+        </summary>
+        <div class="accordion-body">
+          <div class="summary-data-grid" id="intraPersonalGrid" style="margin-bottom:0;"></div>
+        </div>
+      </details>
+
+      <!-- Detalle de Carrera y Cursos -->
+      <section class="panel-card">
+        <div class="panel-card-head">
+          <h2>Detalle de Carrera y Cursos Matriculados</h2>
+          <span class="badge badge-c1" id="intraRateBadge">S/ 0.00 / crédito</span>
+        </div>
+        <p id="intraCareerDesc" style="margin:0 0 16px;color:var(--text-muted);font-size:0.92rem;"></p>
+        <div class="table-scroll">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Código</th>
+                <th>Curso</th>
+                <th>Ciclo</th>
+                <th>Horario</th>
+                <th>Créditos</th>
+                <th>Costo</th>
+              </tr>
+            </thead>
+            <tbody id="intraCoursesBody"></tbody>
+            <tfoot id="intraCoursesFoot"></tfoot>
+          </table>
+        </div>
+      </section>
+
+      <section class="panel-card">
+        <div class="panel-card-head">
+          <h2>Horario Semanal (Lunes a Viernes · 7:00 a.m. a 1:00 p.m.)</h2>
+          <div class="schedule-legend" style="margin:0;">
+            <span class="legend-chip"><i style="background:var(--c1-bg);border:1px solid var(--c1-color);"></i>Ciclo 1</span>
+            <span class="legend-chip"><i style="background:var(--c2-bg);border:1px solid var(--c2-color);"></i>Ciclo 2</span>
+          </div>
+        </div>
+        <div id="intraScheduleTable"></div>
+      </section>
+
+      <section class="panel-card" id="intraPaymentCard">
+        <div class="panel-card-head">
+          <h2>Estado del Comprobante de Pago</h2>
+          <span class="badge badge-ok">Registrado</span>
+        </div>
+        <div id="intraPaymentContent" style="display:flex;align-items:center;gap:18px;flex-wrap:wrap;"></div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer no-print">
+    <div class="container footer-grid">
+      <div>
+        <strong style="color:#ffffff;">UTEC — Universidad de Ingeniería y Tecnología</strong><br>
+        <span>Campus Lima — Barranco, Perú · Admisión y Matrícula Virtual 2027-I</span>
+      </div>
+      <div class="footer-links">
+        <a href="index.html">Portal Principal</a>
+        <a href="matricula.html">Matrícula en Línea</a>
+        <a href="login.html">Acceso Intranet</a>
+      </div>
+    </div>
+  </footer>
+  <script src="js/data.js"></script>
+  <script src="js/intranet.js"></script>
+</body>
+</html>

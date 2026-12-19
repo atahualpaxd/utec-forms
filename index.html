@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UTEC | Portal de Carreras y Matrícula Virtual</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="site-header no-print">
+    <div class="container nav-wrap">
+      <a href="index.html" class="brand" aria-label="UTEC Inicio">
+        <span class="brand-mark"><svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M7 6v11a9 9 0 0 0 18 0V6" stroke="#07192f" stroke-width="3.6" stroke-linecap="round"/><circle cx="16" cy="11" r="2.8" fill="#ffffff"/><path d="M12 24h8" stroke="#07192f" stroke-width="2.4" stroke-linecap="round"/></svg></span>
+        <span class="brand-text">
+          <strong>UTEC</strong>
+          <span>Universidad de Ingeniería y Tecnología</span>
+        </span>
+      </a>
+      <nav class="nav-links" aria-label="Navegación principal">
+        <a href="index.html" class="active">Inicio</a>
+        <a href="matricula.html">Matrícula</a>
+        <a href="login.html">Intranet</a>
+        <a href="matricula.html" class="nav-cta">Inscribirme</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <span class="hero-badge">Admisión y Matrícula Virtual 2027-I</span>
+        <h1>Impulsa tu futuro en <span>UTEC</span></h1>
+        <p>Explora nuestras 9 carreras profesionales, revisa los cursos y costos exactos por crédito del Ciclo 1 y Ciclo 2, arma tu horario sin cruces y regístrate en minutos.</p>
+        <div class="hero-actions">
+          <a href="#carreras" class="btn btn-primary">Explorar las 9 carreras</a>
+          <a href="matricula.html" class="btn btn-secondary">Ir al formulario de matrícula</a>
+        </div>
+      </div>
+      <div class="hero-card">
+        <div class="hero-stats">
+          <div class="stat-tile">
+            <strong>9</strong>
+            <span>Carreras de alta demanda</span>
+          </div>
+          <div class="stat-tile">
+            <strong>18</strong>
+            <span>Cursos por carrera (C1 y C2)</span>
+          </div>
+          <div class="stat-tile">
+            <strong>7 a.m.–1 p.m.</strong>
+            <span>Turno mañana Lun–Vie</span>
+          </div>
+          <div class="stat-tile">
+            <strong>100%</strong>
+            <span>Control de cruces y costos</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="carreras">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <h2>Nuestras 9 Carreras Profesionales</h2>
+          <p>Pasa el cursor sobre cualquier carrera para ver un avance promocional, consulta su malla con costos o inicia tu matrícula directamente.</p>
+        </div>
+        <div class="filter-pills" id="categoryFilters" role="group" aria-label="Filtrar carreras">
+          <button type="button" class="pill active" data-cat="Todas">Todas (9)</button>
+          <button type="button" class="pill" data-cat="Tecnología">Tecnología</button>
+          <button type="button" class="pill" data-cat="Ingeniería">Ingeniería</button>
+          <button type="button" class="pill" data-cat="Negocios">Negocios</button>
+        </div>
+      </div>
+
+      <div class="careers-grid" id="careersGrid"></div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top: 8px;">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <h2>¿Por qué estudiar en UTEC?</h2>
+          <p>Experiencia académica centrada en proyectos reales, tecnología y empleabilidad.</p>
+        </div>
+      </div>
+      <div class="benefits-grid">
+        <article class="benefit-card">
+          <div class="benefit-icon">01</div>
+          <h3>Matrícula Inteligente</h3>
+          <p>Al elegir tu carrera, los cursos del Ciclo 1 y Ciclo 2 se actualizan automáticamente con sus horarios y precios.</p>
+        </article>
+        <article class="benefit-card">
+          <div class="benefit-icon">02</div>
+          <h3>Sin Cruces de Horario</h3>
+          <p>Nuestro validador verifica en tiempo real que ningún curso elegido se cruce dentro o entre ciclos.</p>
+        </article>
+        <article class="benefit-card">
+          <div class="benefit-icon">03</div>
+          <h3>Cálculo Transparente</h3>
+          <p>Visualiza en segundos tu número de cursos, créditos totales e inversión por ciclo y general.</p>
+        </article>
+        <article class="benefit-card">
+          <div class="benefit-icon">04</div>
+          <h3>Intranet del Estudiante</h3>
+          <p>Accede a tus datos personales, constancia, horario semanal y comprobante apenas culmines tu inscripción.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <div class="modal-backdrop" id="curriculumModal" aria-hidden="true">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalCareerTitle">
+      <div class="modal-head" id="modalHead">
+        <div>
+          <h3 id="modalCareerTitle">Carrera</h3>
+          <p id="modalCareerSub">Costo por crédito</p>
+        </div>
+        <button type="button" class="modal-close" id="closeModalBtn" aria-label="Cerrar ventana">&times;</button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <footer class="site-footer no-print">
+    <div class="container footer-grid">
+      <div>
+        <strong style="color:#ffffff;">UTEC — Universidad de Ingeniería y Tecnología</strong><br>
+        <span>Campus Lima — Barranco, Perú · Admisión y Matrícula Virtual 2027-I</span>
+      </div>
+      <div class="footer-links">
+        <a href="index.html">Portal Principal</a>
+        <a href="matricula.html">Matrícula en Línea</a>
+        <a href="login.html">Acceso Intranet</a>
+      </div>
+    </div>
+  </footer>
+  <script src="js/data.js"></script>
+  <script src="js/index.js"></script>
+</body>
+</html>

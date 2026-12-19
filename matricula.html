@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UTEC | Formulario de Matrícula y Control de Horarios</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="site-header no-print">
+    <div class="container nav-wrap">
+      <a href="index.html" class="brand" aria-label="UTEC Inicio">
+        <span class="brand-mark"><svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M7 6v11a9 9 0 0 0 18 0V6" stroke="#07192f" stroke-width="3.6" stroke-linecap="round"/><circle cx="16" cy="11" r="2.8" fill="#ffffff"/><path d="M12 24h8" stroke="#07192f" stroke-width="2.4" stroke-linecap="round"/></svg></span>
+        <span class="brand-text">
+          <strong>UTEC</strong>
+          <span>Universidad de Ingeniería y Tecnología</span>
+        </span>
+      </a>
+      <nav class="nav-links" aria-label="Navegación principal">
+        <a href="index.html">Inicio</a>
+        <a href="matricula.html" class="active">Matrícula</a>
+        <a href="login.html">Intranet</a>
+        <a href="matricula.html" class="nav-cta">Inscribirme</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="page-banner">
+    <div class="container">
+      <h1>Formulario de Inscripción y Control de Horarios</h1>
+      <p>Completa las cuatro secciones para registrar tu matrícula en UTEC. Los campos numéricos restringen el máximo de dígitos en tiempo real y validan al salir del campo.</p>
+    </div>
+  </section>
+
+  <main class="main-content">
+    <div class="container">
+      <form id="matriculaForm" class="enrollment-form" novalidate autocomplete="off">
+
+        <!-- SECCIÓN A: Datos Personales y Validación Inmediata -->
+        <fieldset class="utec-fieldset" id="fieldsetA">
+          <legend>A. Datos Personales y Validación Inmediata</legend>
+          <p class="fieldset-intro">
+            <span>Todos los campos son obligatorios. Si ingresas un dato incorrecto y sales del campo, recibirás una alerta inmediata.</span>
+            <span class="badge badge-ok">Período 2027-I</span>
+          </p>
+
+          <div class="form-grid">
+            <div class="field">
+              <div class="field-label-row">
+                <label for="nombre">Nombre <span class="req">*</span></label>
+              </div>
+              <input type="text" id="nombre" name="nombre" maxlength="50" placeholder="Ej. Carlos" required>
+              <span class="field-hint">Solo letras y espacios (mínimo 2 caracteres).</span>
+            </div>
+
+            <div class="field">
+              <div class="field-label-row">
+                <label for="apellidoPaterno">Apellido Paterno <span class="req">*</span></label>
+              </div>
+              <input type="text" id="apellidoPaterno" name="apellidoPaterno" maxlength="50" placeholder="Ej. Mendoza" required>
+              <span class="field-hint">Se usará junto con tu Nombre como usuario de Intranet.</span>
+            </div>
+
+            <div class="field">
+              <div class="field-label-row">
+                <label for="apellidoMaterno">Apellido Materno <span class="req">*</span></label>
+              </div>
+              <input type="text" id="apellidoMaterno" name="apellidoMaterno" maxlength="50" placeholder="Ej. Quispe" required>
+              <span class="field-hint">Solo letras y espacios (mínimo 2 caracteres).</span>
+            </div>
+
+            <div class="field">
+              <div class="field-label-row">
+                <label for="edad">Edad <span class="req">*</span></label>
+                <span class="char-counter" id="counter-edad">0/2</span>
+              </div>
+              <input type="text" id="edad" name="edad" inputmode="numeric" maxlength="2" placeholder="Ej. 19" required>
+              <span class="field-hint">Solo dígitos (máx. 2). Edad mínima permitida: 16 años.</span>
+            </div>
+
+            <div class="field">
+              <div class="field-label-row">
+                <label for="celular">Teléfono Celular (Perú) <span class="req">*</span></label>
+                <span class="char-counter" id="counter-celular">0/9</span>
+              </div>
+              <input type="tel" id="celular" name="celular" inputmode="numeric" maxlength="9" placeholder="Ej. 987654321" required>
+              <span class="field-hint">Solo 9 dígitos exactos; debe empezar obligatoriamente con 9.</span>
+            </div>
+
+            <div class="field">
+              <div class="field-label-row">
+                <label for="fijo">Teléfono Fijo <span class="req">*</span></label>
+                <span class="char-counter" id="counter-fijo">0/6</span>
+              </div>
+              <input type="tel" id="fijo" name="fijo" inputmode="numeric" maxlength="6" placeholder="Ej. 456789" required>
+              <span class="field-hint">Solo 6 dígitos numéricos exactos.</span>
+            </div>
+
+            <div class="field">
+              <div class="field-label-row">
+                <label for="dni">DNI <span class="req">*</span></label>
+                <span class="char-counter" id="counter-dni">0/8</span>
+              </div>
+              <input type="text" id="dni" name="dni" inputmode="numeric" maxlength="8" placeholder="Ej. 07654321" required>
+              <span class="field-hint">Exactamente 8 dígitos (puede iniciar con 0). Será tu contraseña de Intranet.</span>
+            </div>
+
+            <div class="field">
+              <div class="field-label-row">
+                <label for="correo">Correo Electrónico <span class="req">*</span></label>
+              </div>
+              <input type="email" id="correo" name="correo" maxlength="80" placeholder="Ej. carlos.mendoza@utec.edu.pe" required>
+              <span class="field-hint">Debe contener el símbolo @ y un dominio válido.</span>
+            </div>
+          </div>
+        </fieldset>
+
+        <!-- SECCIÓN B: Carrera a Matricularse -->
+        <fieldset class="utec-fieldset" id="fieldsetB">
+          <legend>B. Carrera a Matricularse</legend>
+          <div class="fieldset-intro">
+            <span>Selecciona una de las 9 carreras. Al cambiar de carrera se actualizarán automáticamente los cursos del Ciclo 1 y Ciclo 2.</span>
+            <button type="button" class="btn btn-danger-outline btn-sm no-print" id="btnLimpiarCarrera">Limpiar</button>
+          </div>
+          <div class="career-radio-grid" id="careerRadioGrid"></div>
+        </fieldset>
+
+        <!-- SECCIÓN C: Cursos Ciclo 1 y Ciclo 2 -->
+        <fieldset class="utec-fieldset" id="fieldsetC">
+          <legend>C. Cursos Ciclo 1 y Ciclo 2 (Control de Horarios y Cruces)</legend>
+          <p class="fieldset-intro">
+            <span>Horario de clases: Lunes a Viernes de 7:00 a.m. a 1:00 p.m. Si eliges dos cursos con horarios que se cruzan, el sistema mantendrá el primero y desmarcará el último.</span>
+          </p>
+
+          <div id="activeCareerBanner" class="active-career-banner empty">
+            <span><strong>Vista previa referencial:</strong> selecciona tu carrera en la Sección B para activar sus cursos propios del Ciclo 1 y Ciclo 2 y habilitar el cálculo de costos.</span>
+          </div>
+
+          <div class="cycles-grid">
+            <div class="cycle-panel">
+              <div class="cycle-panel-head c1">
+                <h3>Cursos — Ciclo 1</h3>
+                <span id="badgeC1">9 cursos</span>
+              </div>
+              <div class="course-list" id="ciclo1List"></div>
+            </div>
+
+            <div class="cycle-panel">
+              <div class="cycle-panel-head c2">
+                <h3>Cursos — Ciclo 2</h3>
+                <span id="badgeC2">9 cursos</span>
+              </div>
+              <div class="course-list" id="ciclo2List"></div>
+            </div>
+          </div>
+
+          <!-- Cajas automáticas readonly -->
+          <div class="counters-wrapper" aria-label="Resumen automático de costos y créditos">
+            <div class="counter-group c1">
+              <h4>Totales Ciclo 1</h4>
+              <div class="counter-fields">
+                <div class="counter-row">
+                  <label for="c1Cursos">N.º de cursos:</label>
+                  <input type="text" id="c1Cursos" value="0" readonly>
+                </div>
+                <div class="counter-row">
+                  <label for="c1Creditos">Total créditos:</label>
+                  <input type="text" id="c1Creditos" value="0" readonly>
+                </div>
+                <div class="counter-row">
+                  <label for="c1Total">Total a pagar:</label>
+                  <input type="text" id="c1Total" value="S/ 0.00" readonly>
+                </div>
+              </div>
+            </div>
+
+            <div class="counter-group c2">
+              <h4>Totales Ciclo 2</h4>
+              <div class="counter-fields">
+                <div class="counter-row">
+                  <label for="c2Cursos">N.º de cursos:</label>
+                  <input type="text" id="c2Cursos" value="0" readonly>
+                </div>
+                <div class="counter-row">
+                  <label for="c2Creditos">Total créditos:</label>
+                  <input type="text" id="c2Creditos" value="0" readonly>
+                </div>
+                <div class="counter-row">
+                  <label for="c2Total">Total a pagar:</label>
+                  <input type="text" id="c2Total" value="S/ 0.00" readonly>
+                </div>
+              </div>
+            </div>
+
+            <div class="counter-group total">
+              <h4>Total General</h4>
+              <div class="counter-fields">
+                <div class="counter-row">
+                  <label for="totalCursos">N.º total cursos:</label>
+                  <input type="text" id="totalCursos" value="0" readonly>
+                </div>
+                <div class="counter-row">
+                  <label for="totalCreditos">Total créditos:</label>
+                  <input type="text" id="totalCreditos" value="0" readonly>
+                </div>
+                <div class="counter-row">
+                  <label for="totalPagar">Total a pagar:</label>
+                  <input type="text" id="totalPagar" value="S/ 0.00" readonly>
+                </div>
+              </div>
+            </div>
+          </div>
+        </fieldset>
+
+        <!-- SECCIÓN D: Botones de Acción del Formulario -->
+        <fieldset class="utec-fieldset" id="fieldsetD">
+          <legend>D. Botones de Acción del Formulario</legend>
+
+          <div class="payment-panel no-print">
+            <div class="payment-info">
+              <h4>Comprobante de Pago (Yape, Plin o Transferencia)</h4>
+              <p>Adjunta una imagen de tu comprobante de pago para validar la matrícula o accede a Google Drive para respaldarlo.</p>
+            </div>
+            <div class="payment-controls">
+              <input type="file" id="pagoInput" accept="image/*" hidden>
+              <button type="button" class="btn btn-drive" id="btnSubirPago">Subir pago (imagen)</button>
+              <a href="https://drive.google.com/drive/my-drive" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">Abrir Google Drive</a>
+            </div>
+            <div class="payment-status-box" id="paymentStatusBox">
+              <img id="paymentThumb" class="payment-thumb" alt="Vista previa del comprobante de pago">
+              <div class="payment-status-text">
+                <strong>Comprobante de pago registrado</strong>
+                <span id="paymentFileMeta">Archivo listo</span>
+              </div>
+              <button type="button" class="btn btn-danger-outline btn-sm" id="btnQuitarPago" style="margin-left:auto;">Quitar</button>
+            </div>
+          </div>
+
+          <div class="actions-grid no-print">
+            <button type="button" class="btn btn-info" id="btnMostrar">Mostrar</button>
+            <button type="button" class="btn btn-secondary" id="btnPDF">PDF</button>
+            <button type="button" class="btn btn-warning" id="btnLimpiarTodo">Limpiar todo</button>
+            <button type="button" class="btn btn-primary" id="btnVerHorario">Ver horario</button>
+            <button type="button" class="btn btn-drive" id="btnSubirPagoGrid">Subir pago</button>
+          </div>
+
+          <button type="button" class="btn btn-matricular no-print" id="btnMatricularme">MATRICULARME</button>
+
+          <!-- Salida de Mostrar (sin scroll ni líneas ocultas) -->
+          <div id="summaryOutput" class="summary-output" aria-live="polite"></div>
+
+          <!-- Salida de Ver horario -->
+          <div id="scheduleOutput" class="schedule-output" aria-live="polite"></div>
+        </fieldset>
+      </form>
+    </div>
+  </main>
+
+  <!-- Animación de confeti + modal de bienvenida -->
+  <div class="celebration-backdrop" id="celebrationModal" aria-hidden="true">
+    <canvas id="confettiCanvas"></canvas>
+    <div class="celebration-card" role="dialog" aria-modal="true" aria-labelledby="celebTitle">
+      <div class="celebration-badge">&#10003;</div>
+      <h2 id="celebTitle">¡Felicidades por tu matrícula!</h2>
+      <p id="celebMsg">Tu inscripción en UTEC ha sido confirmada con éxito.</p>
+      <div class="credentials-box">
+        <h4>Tus credenciales de acceso a la Intranet</h4>
+        <div class="cred-row">
+          <span>Usuario:</span>
+          <code id="celebUser">-</code>
+        </div>
+        <div class="cred-row">
+          <span>Contraseña (DNI):</span>
+          <code id="celebPass">-</code>
+        </div>
+        <div class="cred-row">
+          <span>Carrera:</span>
+          <strong id="celebCareer" style="color:var(--utec-navy);text-align:right;">-</strong>
+        </div>
+        <div class="cred-row">
+          <span>Total confirmado:</span>
+          <strong id="celebTotal" style="color:var(--ok);">-</strong>
+        </div>
+      </div>
+      <p class="redirect-note" id="redirectNote">Redirigiendo al acceso de Intranet en <strong id="countdownNum">6</strong> segundos...</p>
+      <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
+        <a href="login.html" class="btn btn-primary" id="btnGoLoginNow">Ir a la Intranet (Login)</a>
+        <button type="button" class="btn btn-secondary" id="btnPauseRedirect">Pausar redirección</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer no-print">
+    <div class="container footer-grid">
+      <div>
+        <strong style="color:#ffffff;">UTEC — Universidad de Ingeniería y Tecnología</strong><br>
+        <span>Campus Lima — Barranco, Perú · Admisión y Matrícula Virtual 2027-I</span>
+      </div>
+      <div class="footer-links">
+        <a href="index.html">Portal Principal</a>
+        <a href="matricula.html">Matrícula en Línea</a>
+        <a href="login.html">Acceso Intranet</a>
+      </div>
+    </div>
+  </footer>
+  <script src="js/data.js"></script>
+  <script src="js/matricula.js"></script>
+</body>
+</html>
